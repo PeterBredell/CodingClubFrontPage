@@ -1529,40 +1529,6 @@ footer.section-background {
     color: #9c6bc7;
 }
 
-.footer-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    width: 100%;
-    max-width: 300px;
-}
-
-.footer-form input {
-    padding: 0.8rem;
-    border: 1px solid #9c6bc7;
-    border-radius: 0.5rem;
-    background: rgba(156, 107, 199, 0.1);
-    color: white;
-}
-
-.footer-form input::placeholder {
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.footer-form .glowing-btn {
-    font-size: 1em;
-    margin-top: 0.5rem;
-    text-align: center;
-    letter-spacing: 0.2em;
-}
-
-.footer-form .glowing-btn .glowing-txt {
-    float: none;
-    margin-right: 0;
-    display: inline-block;
-    animation: glowing 2s infinite;
-}
-
 .footer-contact {
     color: white;
     text-align: center;
@@ -1902,10 +1868,6 @@ div.item img {
         gap: 2rem;
     }
 
-    .footer-form {
-        width: 100%;
-        padding: 0 1rem;
-    }
 }
 
 @media screen and (max-width: 480px) {

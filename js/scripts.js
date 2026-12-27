@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Load modals with error handling and caching
-    fetch('modals.html', { cache: 'no-cache' })
+    fetch('components/modals.html', { cache: 'no-cache' })
         .then(response => {
             if (!response.ok) throw new Error('Failed to load modals');
             return response.text();
@@ -471,8 +471,7 @@ function setupModals() {
     });
 
     // Navigation and section highlighting
-    const header = document.getElementById('header');
-    const sections = document.querySelectorAll('.section');
+    const header = document.querySelector('.header');
     const navLinks = document.querySelectorAll('.nav-link');
 
     // Debounced scroll handler for better performance
@@ -519,25 +518,18 @@ function setupModals() {
 
     // Update active section based on scroll position
     function updateActiveSection() {
-        let currentSection = '';
+        let currentLink = null;
 
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-
-            if (window.scrollY >= (sectionTop - 300)) {
-                currentSection = section.getAttribute('id');
+        navLinks.forEach(link => {
+            const section = document.querySelector(link.getAttribute('href'));
+            if (window.scrollY >= section.offsetTop - 300) {
+                currentLink = link;
             }
         });
 
         navLinks.forEach(link => {
-            link.classList.remove('active');
-            link.setAttribute('aria-current', 'false');
-
-            if (link.getAttribute('data-section') === currentSection) {
-                link.classList.add('active');
-                link.setAttribute('aria-current', 'page');
-            }
+            link.classList.toggle('active', link === currentLink);
+            link.setAttribute('aria-current', link === currentLink ? 'page' : 'false');
         });
     }
 
@@ -551,8 +543,3 @@ function setupModals() {
     // Initial call to set correct state
     handleScroll();
 }
-
-
-
-
-
